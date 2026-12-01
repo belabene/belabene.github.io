@@ -158,6 +158,7 @@ $('#fDelete').onclick = () => {
 
 /* ---------- Export / Sicherung ---------- */
 function download(name, text, type) {
+  if (window.Android && Android.saveFile) { Android.saveFile(name, type.split(';')[0], text); return; }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([text], { type }));
   a.download = name; document.body.appendChild(a); a.click(); a.remove();
